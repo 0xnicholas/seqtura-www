@@ -8,8 +8,6 @@ export interface Commitment {
 
 export const homeHero = {
   kicker: '企业AI Agent定制交付',
-  titleLead: '企业AI Agent的',
-  titleTail: '工程化交付',
   lead: '把业务场景做成可验收、可私有化、可维护的AI Agent。',
   primaryCta: '预约沟通',
   secondaryCta: '看工作方法',

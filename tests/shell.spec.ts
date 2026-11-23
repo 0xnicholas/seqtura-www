@@ -224,6 +224,13 @@ test('footer provides site, delivery and contact columns plus legal links', asyn
 
   const footer = page.getByRole('contentinfo');
 
+  // 页尾标语与 hero 标语同源，不要各写一份。
+  const tagline = footer.locator('.footer-tagline');
+  const normalize = (text: string | null) => (text ?? '').replace(/\s+/g, '');
+  expect(normalize(await tagline.textContent())).toBe(
+    normalize(await page.getByRole('heading', { level: 1 }).textContent()),
+  );
+
   await expect(footer.getByRole('heading', { name: '站点' })).toBeVisible();
   await expect(footer.getByRole('heading', { name: '交付' })).toBeVisible();
   await expect(footer.getByRole('heading', { name: '联系' })).toBeVisible();

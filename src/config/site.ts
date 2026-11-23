@@ -74,10 +74,14 @@ export const footerColumns: readonly FooterColumn[] = [
   },
 ];
 
+// 站点标语只有一个来源：首页 H1 按行渲染，页脚取拼接后的整句。
+const taglineLines = ['企业AI Agent的', '工程化交付'] as const;
+
 export const site = {
   name: 'Seqtura AI',
   nameCn: '序构 AI',
-  tagline: '把AI Agent从演示做到上线。',
+  taglineLines,
+  tagline: taglineLines.join(''),
   defaultTitle: 'Seqtura AI（序构 AI）｜企业 AI Agent 的工程化交付',
   description: '把 AI Agent 从演示做到上线：8 阶段交付方法、可私有化的参考架构、可审计的工程边界。',
   contactPath: '/contact#channels',
