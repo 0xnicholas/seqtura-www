@@ -54,8 +54,8 @@ for (const [route, heading] of [
 
     const nav = page.getByRole('navigation', { name: '主导航' });
     await expect(nav.getByRole('link')).toHaveCount(2);
-    await expect(nav.getByRole('button', { name: '产品和服务' })).toHaveCount(1);
-    await expect(nav.getByRole('button', { name: '相关资料' })).toHaveCount(1);
+    await expect(nav.getByRole('button', { name: '相关产品' })).toHaveCount(1);
+    await expect(nav.getByRole('button', { name: '更多资料' })).toHaveCount(1);
     await expect(
       page.getByRole('contentinfo').getByRole('link', { name: '工作方法' }),
     ).toHaveAttribute('href', '/methodology');

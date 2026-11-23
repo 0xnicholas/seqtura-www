@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('header groups the delivery material under 相关资料 and keeps a persistent booking action', async ({
+test('header groups the delivery material under 更多资料 and keeps a persistent booking action', async ({
   page,
 }) => {
   await page.goto('/');
@@ -9,11 +9,14 @@ test('header groups the delivery material under 相关资料 and keeps a persist
   const nav = header.getByRole('navigation', { name: '主导航' });
 
   await expect(nav.getByRole('link')).toHaveText(['合作流程', '联系我们']);
-  await expect(nav.getByRole('button', { name: '产品和服务' })).toHaveAttribute(
+  await expect(nav.getByRole('button')).toHaveText(['相关产品', '更多资料']);
+  // 「合作流程」是顶层第一项，分组在其后。
+  await expect(nav.locator(':scope > a, :scope > .nav-section').first()).toHaveText('合作流程');
+  await expect(nav.getByRole('button', { name: '相关产品' })).toHaveAttribute(
     'aria-expanded',
     'false',
   );
-  await expect(nav.getByRole('button', { name: '相关资料' })).toHaveAttribute(
+  await expect(nav.getByRole('button', { name: '更多资料' })).toHaveAttribute(
     'aria-expanded',
     'false',
   );
@@ -33,11 +36,11 @@ test('header groups the delivery material under 相关资料 and keeps a persist
   await expect(header).toBeVisible();
 });
 
-test('相关资料 discloses the material by click, hover and Escape', async ({ page }) => {
+test('更多资料 discloses the material by click, hover and Escape', async ({ page }) => {
   await page.goto('/');
 
   const nav = page.getByRole('banner').getByRole('navigation', { name: '主导航' });
-  const trigger = nav.getByRole('button', { name: '相关资料' });
+  const trigger = nav.getByRole('button', { name: '更多资料' });
 
   await trigger.click();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
@@ -71,14 +74,14 @@ test('相关资料 discloses the material by click, hover and Escape', async ({ 
   await expect(trigger).toBeFocused();
 });
 
-test('产品和服务 discloses the three product pages and collapses the other group', async ({
+test('相关产品 discloses the three product pages and collapses the other group', async ({
   page,
 }) => {
   await page.goto('/');
 
   const nav = page.getByRole('banner').getByRole('navigation', { name: '主导航' });
-  const products = nav.getByRole('button', { name: '产品和服务' });
-  const resources = nav.getByRole('button', { name: '相关资料' });
+  const products = nav.getByRole('button', { name: '相关产品' });
+  const resources = nav.getByRole('button', { name: '更多资料' });
 
   await products.click();
   await expect(products).toHaveAttribute('aria-expanded', 'true');
@@ -106,7 +109,7 @@ test('产品和服务 discloses the three product pages and collapses the other 
 
   // 产品页：触发器常驻填充块，子项带 aria-current。
   await page.goto('/products/oribos');
-  await expect(nav.getByRole('button', { name: '产品和服务' })).toHaveClass(/is-active/);
+  await expect(nav.getByRole('button', { name: '相关产品' })).toHaveClass(/is-active/);
   await expect(nav.getByRole('link', { name: 'Oribos' })).toHaveCount(0);
   await expect(nav.locator('a[href="/products/oribos"]')).toHaveAttribute('aria-current', 'page');
 });
@@ -129,7 +132,7 @@ test('current page is highlighted on the section and inside its menu', async ({ 
 
   const nav = page.getByRole('banner').getByRole('navigation', { name: '主导航' });
 
-  await expect(nav.getByRole('button', { name: '相关资料' })).toHaveClass(/is-active/);
+  await expect(nav.getByRole('button', { name: '更多资料' })).toHaveClass(/is-active/);
   await expect(nav.locator('a[href="/architecture"]')).toHaveAttribute('aria-current', 'page');
   await expect(nav.locator('a[href="/methodology"]')).not.toHaveAttribute('aria-current', 'page');
   await expect(nav.getByRole('link', { name: '合作流程' })).not.toHaveAttribute(
@@ -138,7 +141,7 @@ test('current page is highlighted on the section and inside its menu', async ({ 
   );
 
   // #60：当前页子项常驻 14% 填充块，其余为透明（展开态才看得到）。
-  await nav.getByRole('button', { name: '相关资料' }).click();
+  await nav.getByRole('button', { name: '更多资料' }).click();
   await expect(nav.locator('a[href="/architecture"]')).toHaveCSS(
     'background-color',
     'rgb(255, 226, 221)',
@@ -155,7 +158,7 @@ test('selection renders as a red tint pill and the caret is the laravel chevron'
   await page.goto('/architecture');
 
   const nav = page.getByRole('banner').getByRole('navigation', { name: '主导航' });
-  const trigger = nav.getByRole('button', { name: '相关资料' });
+  const trigger = nav.getByRole('button', { name: '更多资料' });
   const plain = nav.getByRole('link', { name: '合作流程' });
 
   // 红下划线已删除（#60）。
@@ -206,9 +209,8 @@ test('selection renders as a red tint pill and the caret is the laravel chevron'
   // 首个标签仍与品牌字标保持 40px 节奏（填充块内边距不吃掉间距）。
   const offset = await page.evaluate(() => {
     const brand = document.querySelector('header .brand');
-    const label = document.querySelector(
-      '.desktop-nav > *:first-child > a, .desktop-nav > *:first-child > button',
-    );
+    const first = document.querySelector('.desktop-nav > *:first-child');
+    const label = first?.matches('a, button') ? first : first?.querySelector('a, button');
     if (!brand || !label) return -1;
     const range = document.createRange();
     range.selectNodeContents(label);
@@ -317,8 +319,9 @@ test.describe('mobile menu', () => {
     await expect(
       menu.getByRole('navigation', { name: '移动端主导航' }).getByRole('link'),
     ).toHaveText(['合作流程', '联系我们']);
+    await expect(menu.getByRole('button')).toHaveText(['相关产品', '更多资料']);
 
-    const material = menu.getByRole('button', { name: '相关资料' });
+    const material = menu.getByRole('button', { name: '更多资料' });
     await expect(material).toHaveAttribute('aria-expanded', 'false');
     await expect(menu.getByRole('link', { name: '工作方法' })).toHaveCount(0);
 
@@ -337,7 +340,7 @@ test.describe('mobile menu', () => {
     await page.locator('[data-menu-toggle]').click();
 
     const menu = page.locator('#mobile-menu');
-    const section = menu.getByRole('button', { name: '相关资料' });
+    const section = menu.getByRole('button', { name: '更多资料' });
     const plain = menu.getByRole('link', { name: '合作流程' });
 
     await expect(section).toHaveCSS('background-color', 'rgb(255, 226, 221)');
@@ -367,7 +370,7 @@ test.describe('mobile menu', () => {
     await expect(toggle).toBeFocused();
 
     await toggle.click();
-    await expect(page.getByRole('button', { name: '相关资料' })).toHaveAttribute(
+    await expect(page.getByRole('button', { name: '更多资料' })).toHaveAttribute(
       'aria-expanded',
       'false',
     );

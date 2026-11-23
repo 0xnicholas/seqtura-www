@@ -31,13 +31,13 @@ const productLinks: readonly NavLink[] = productList.map(({ name, href }) => ({
 // 交付服务页面，顺序即页脚「站点」列的展示顺序。
 const pageLinks: readonly NavLink[] = [workMethod, architecture, process, contact];
 
-// 顶部导航按阅读时机分组：「产品和服务」答「你们卖什么」，排在最前；
-// 「相关资料」收纳先读一读、了解我们怎么做的页面；
-// 「合作流程」「联系我们」回答「准备开始谈」之后的问题，留在顶层。
+// 顶部导航按阅读时机分组：「合作流程」回答「怎么开始合作」，排在最前；
+// 「相关产品」答「你们卖什么」，紧随其后；
+// 「更多资料」收纳先读一读、了解我们怎么做的页面；「联系我们」收尾。
 export const navItems: readonly NavEntry[] = [
-  { label: '产品和服务', items: productLinks },
   process,
-  { label: '相关资料', items: [workMethod, architecture] },
+  { label: '相关产品', items: productLinks },
+  { label: '更多资料', items: [workMethod, architecture] },
   contact,
 ];
 
