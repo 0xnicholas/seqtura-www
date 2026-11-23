@@ -60,7 +60,7 @@ export const footerColumns: readonly FooterColumn[] = [
     links: [
       { href: '/methodology#stages', label: '8阶段交付' },
       { href: '/architecture#overview', label: '参考架构' },
-      { href: '/process#stages', label: '验证切片' },
+      { href: '/process#slice', label: '验证切片' },
       { href: '/process#support', label: '支持期' },
     ],
   },

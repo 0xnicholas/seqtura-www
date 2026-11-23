@@ -15,7 +15,7 @@ const routes = [
 const anchors = {
   '/methodology': ['stages', 'discover', 'validate', 'deploy'],
   '/architecture': ['overview', 'lifecycle', 'layers', 'controls', 'scenarios'],
-  '/process': ['stages', 'pricing', 'support'],
+  '/process': ['stages', 'pricing', 'support', 'slice'],
   '/contact': ['channels', 'about'],
   '/products/oribos': ['what', 'place'],
   '/products/fdesforce': ['what', 'place'],
