@@ -127,7 +127,7 @@ test('every stage card carries the six delivery fields', async ({ page }) => {
       copy: '不是所有痛点都值得用Agent解决',
       purpose: '找到真正值得用Agent解决的业务问题',
       artifact: '问题定义（Problem Statement）',
-      exit: '问题定义经sponsor确认',
+      exit: '问题定义经业务负责人确认',
     },
     {
       id: 'define',

@@ -136,9 +136,9 @@ export const fitSituations: readonly FitSituation[] = [
     summary: '或能安排业务专家对接，让Agent能接入真实流程。',
   },
   {
-    id: 'business-sponsor',
+    id: 'business-owner',
     code: '情境03',
-    title: '有业务侧sponsor',
+    title: '有业务负责人能拍板',
     summary: '能一起定义验收标准，并对结果拍板。',
   },
 ];
