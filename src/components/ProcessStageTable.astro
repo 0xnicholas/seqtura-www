@@ -5,12 +5,11 @@ import { processStages, processStagesCopy } from '../data/process';
 
 <div class="stage-table-wrap" data-stage-table>
   <table class="stage-table">
-    <caption class="visually-hidden">六个合作阶段的周期、参与人、产出与边界</caption>
+    <caption class="visually-hidden">六个合作阶段的周期、产出与边界</caption>
     <thead>
       <tr>
         <th scope="col">阶段</th>
         <th scope="col">周期</th>
-        <th scope="col">参与人</th>
         <th scope="col">产出</th>
         <th scope="col">边界</th>
       </tr>
@@ -23,25 +22,12 @@ import { processStages, processStagesCopy } from '../data/process';
             <span class="stage-name" data-stage-name>
               {stage.name}
             </span>
-            <span class="stage-copy" data-stage-copy>
-              {stage.copy}
-            </span>
           </th>
           <td>
             <span class="stage-duration" data-stage-duration>
               {stage.cycle}
             </span>
             {stage.cycleNote && <span class="stage-duration-note">{stage.cycleNote}</span>}
-          </td>
-          <td>
-            <p class="stage-party">
-              <span class="party-label">我们：</span>
-              {stage.ourParticipants}
-            </p>
-            <p class="stage-party">
-              <span class="party-label">客户：</span>
-              <span data-stage-client>{stage.clientCast}</span>
-            </p>
           </td>
           <td>
             <span class="stage-cell-text" data-stage-outputs>
@@ -75,25 +61,10 @@ import { processStages, processStagesCopy } from '../data/process';
       </summary>
 
       <div class="stage-card-body">
-        <p class="card-copy">{stage.copy}</p>
-
         <dl class="card-fields">
           <div class="card-field">
             <dt>周期</dt>
             <dd>{stage.cycle}</dd>
-          </div>
-          <div class="card-field">
-            <dt>参与人</dt>
-            <dd>
-              <span class="card-party">
-                <span class="party-label">我们：</span>
-                {stage.ourParticipants}
-              </span>
-              <span class="card-party">
-                <span class="party-label">客户：</span>
-                {stage.clientCast}
-              </span>
-            </dd>
           </div>
           <div class="card-field">
             <dt>产出</dt>
@@ -212,15 +183,6 @@ import { processStages, processStagesCopy } from '../data/process';
     color: var(--color-ink);
   }
 
-  .stage-copy {
-    display: block;
-    margin-top: 12px;
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 1.75;
-    color: var(--color-muted);
-  }
-
   .stage-duration {
     display: block;
     font-family: var(--font-mono);
@@ -236,25 +198,6 @@ import { processStages, processStagesCopy } from '../data/process';
     font-size: 11px;
     line-height: 1.6;
     color: var(--color-muted);
-  }
-
-  .stage-party {
-    font-size: 13px;
-    line-height: 1.7;
-    color: var(--color-ink-2);
-  }
-
-  .stage-party + .stage-party {
-    margin-top: 10px;
-  }
-
-  .party-label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 9px;
-    line-height: 1.5;
-    letter-spacing: 0.06em;
-    color: var(--color-red-dark);
   }
 
   .stage-cell-text {
@@ -376,15 +319,6 @@ import { processStages, processStagesCopy } from '../data/process';
     padding: 0 18px 20px;
   }
 
-  .card-copy {
-    padding-top: 16px;
-    border-top: 1px solid var(--color-line);
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--color-ink-2);
-    text-wrap: pretty;
-  }
-
   .card-fields {
     margin-top: 18px;
     border-top: 1px solid var(--color-line);
@@ -417,14 +351,6 @@ import { processStages, processStagesCopy } from '../data/process';
     line-height: 1.7;
     color: var(--color-ink-2);
     overflow-wrap: break-word;
-  }
-
-  .card-party {
-    display: block;
-  }
-
-  .card-party + .card-party {
-    margin-top: 8px;
   }
 
   .slice-note {

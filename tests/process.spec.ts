@@ -67,14 +67,14 @@ test('process flow shows six nodes with typical durations, client roles and thre
   await expect(flow.locator('[data-flow-legend]')).toHaveCount(0);
 });
 
-test('process stage table carries cycle, participants, outputs and boundary', async ({ page }) => {
+test('process stage table carries cycle, outputs and boundary', async ({ page }) => {
   await page.goto('/process');
 
   const section = page.locator('section#stages');
   const table = section.locator('[data-stage-table]');
   await expect(table).toBeVisible();
 
-  for (const header of ['阶段', '周期', '参与人', '产出', '边界']) {
+  for (const header of ['阶段', '周期', '产出', '边界']) {
     await expect(table.getByRole('columnheader', { name: header })).toBeVisible();
   }
 
@@ -86,46 +86,31 @@ test('process stage table carries cycle, participants, outputs and boundary', as
       id: 'intro',
       name: '初次沟通',
       cycle: '1次沟通',
-      client: '业务发起人（讲清一个具体场景与现状，不用准备材料）+ 技术对接人（可同来）',
-      copy: '围绕一个具体业务场景，说明现状、瓶颈与预期结果。沟通结束给出判断：是否值得进入评估。',
     },
     {
       id: 'assessment',
       name: '需求与可行性评估',
       cycle: '1–2周',
-      client:
-        '业务专家（接受访谈，提供人工基线）+ IT / 数据对接人（说明系统与数据可达性）+ 业务负责人（确认ROI假设）',
-      copy: '核定范围、前提与风险，给出结论：做、不做，或先做哪一步。',
     },
     {
       id: 'proposal',
       name: '方案与报价',
       cycle: '3–5个工作日',
-      client: '业务负责人（确认范围边界与验收口径）+ 采购 / 法务（按需，告知采购流程与时间）',
-      copy: '方案与验收标准随报价一并给出，报价绑定已确认范围。',
     },
     {
       id: 'contract',
       name: '合同与启动',
       cycle: '1–2周',
-      client:
-        '采购 / 法务（走完采购与用印）+ 项目对接人（1名，确认启动会时间）+ 业务专家（1名，进入交付）+ 业务负责人',
-      copy: '合同生效后开工。启动会确定对接人、验收人与交付排期；采购周期不计入交付周期。',
     },
     {
       id: 'delivery',
       name: '交付与验收',
       cycle: '4–12周',
-      client:
-        '业务专家（每周参与一次评审与验证）+ IT（提供沙箱 / 测试账号与系统访问）+ 验收人（按标准签字）',
-      copy: '按周交付，按合同的验收标准逐项判定。验收以记录与评测结果为依据，不以演示为准。',
     },
     {
       id: 'support',
       name: '上线后支持',
       cycle: '按合同',
-      client: '运维对接人（1名，反馈失败案例与使用数据）+ 业务负责人',
-      copy: '按约定范围处理问题与迭代。',
     },
   ] as const;
 
@@ -134,8 +119,6 @@ test('process stage table carries cycle, participants, outputs and boundary', as
     await expect(row).toHaveCount(1);
     await expect(row.locator('[data-stage-name]')).toHaveText(expected.name);
     await expect(row.locator('[data-stage-duration]')).toHaveText(expected.cycle);
-    await expect(row.locator('[data-stage-client]')).toContainText(expected.client);
-    await expect(row.locator('[data-stage-copy]')).toHaveText(expected.copy);
     await expect(row.locator('[data-stage-outputs]')).not.toBeEmpty();
     await expect(row.locator('[data-stage-boundary]')).not.toBeEmpty();
   }
@@ -162,7 +145,7 @@ test('pricing principles state the commercial model and the support boundary', a
 
   const section = page.locator('section#pricing');
   await expect(section).toHaveCount(1);
-  await expect(section.getByRole('heading', { level: 2 })).toHaveText('怎么计价，先说清。');
+  await expect(section.getByRole('heading', { level: 2 })).toHaveText('怎么计价');
 
   const principles = section.locator('[data-pricing-principle]');
   await expect(principles).toHaveCount(3);

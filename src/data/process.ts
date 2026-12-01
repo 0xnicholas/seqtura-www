@@ -14,11 +14,8 @@ export interface ProcessStage {
   readonly cycle: string;
   readonly cycleNote?: string;
   readonly customerRole: string;
-  readonly ourParticipants: string;
-  readonly clientCast: string;
   readonly outputs: string;
   readonly boundary: string;
-  readonly copy: string;
 }
 
 export const processStages: readonly ProcessStage[] = [
@@ -28,11 +25,8 @@ export const processStages: readonly ProcessStage[] = [
     name: '初次沟通',
     cycle: '1次沟通',
     customerRole: '业务发起人',
-    ourParticipants: '技术负责人 + 业务负责人',
-    clientCast: '业务发起人（讲清一个具体场景与现状，不用准备材料）+ 技术对接人（可同来）',
     outputs: '一个直白结论：值不值得做、下一步是什么',
     boundary: '不出方案、不报价、不做技术验证',
-    copy: '围绕一个具体业务场景，说明现状、瓶颈与预期结果。沟通结束给出判断：是否值得进入评估。',
   },
   {
     id: 'assessment',
@@ -40,12 +34,8 @@ export const processStages: readonly ProcessStage[] = [
     name: '需求与可行性评估',
     cycle: '1–2周',
     customerRole: '业务专家',
-    ourParticipants: '前置交付工程师 + 方案 / 架构',
-    clientCast:
-      '业务专家（接受访谈，提供人工基线）+ IT / 数据对接人（说明系统与数据可达性）+ 业务负责人（确认ROI假设）',
     outputs: '可行性结论 + 建议的第一个场景 + 大致范围、风险与前提',
     boundary: '不写代码、不做原型',
-    copy: '核定范围、前提与风险，给出结论：做、不做，或先做哪一步。',
   },
   {
     id: 'proposal',
@@ -53,11 +43,8 @@ export const processStages: readonly ProcessStage[] = [
     name: '方案与报价',
     cycle: '3–5个工作日',
     customerRole: '业务负责人',
-    ourParticipants: '方案 + 商务',
-    clientCast: '业务负责人（确认范围边界与验收口径）+ 采购 / 法务（按需，告知采购流程与时间）',
     outputs: '方案说明 + 报价 + 交付排期 + 验收标准草案',
     boundary: '模型按评测选，不绑定单一厂商',
-    copy: '方案与验收标准随报价一并给出，报价绑定已确认范围。',
   },
   {
     id: 'contract',
@@ -66,12 +53,8 @@ export const processStages: readonly ProcessStage[] = [
     cycle: '1–2周',
     cycleNote: '取决于采购流程',
     customerRole: '采购对接人',
-    ourParticipants: '商务 + 项目负责人',
-    clientCast:
-      '采购 / 法务（走完采购与用印）+ 项目对接人（1名，确认启动会时间）+ 业务专家（1名，进入交付）+ 业务负责人',
     outputs: '合同生效 + 启动会 + 交付排期确认',
     boundary: '合同生效前不开工',
-    copy: '合同生效后开工。启动会确定对接人、验收人与交付排期；采购周期不计入交付周期。',
   },
   {
     id: 'delivery',
@@ -80,12 +63,8 @@ export const processStages: readonly ProcessStage[] = [
     cycle: '4–12周',
     cycleNote: '视范围，以报价排期为基准',
     customerRole: '业务专家',
-    ourParticipants: '前置交付工程师 + 工程 / 架构',
-    clientCast:
-      '业务专家（每周参与一次评审与验证）+ IT（提供沙箱 / 测试账号与系统访问）+ 验收人（按标准签字）',
     outputs: '上线的Agent + 验收记录 + 上线与运行所需文档',
     boundary: '只做合同范围内的场景；不承诺未评测的效果数字',
-    copy: '按周交付，按合同的验收标准逐项判定。验收以记录与评测结果为依据，不以演示为准。',
   },
   {
     id: 'support',
@@ -93,11 +72,8 @@ export const processStages: readonly ProcessStage[] = [
     name: '上线后支持',
     cycle: '按合同',
     customerRole: '运维对接人',
-    ourParticipants: '交付工程师',
-    clientCast: '运维对接人（1名，反馈失败案例与使用数据）+ 业务负责人',
     outputs: '按约定范围处理问题与迭代',
     boundary: '支持需另行签约，按次或按项目，不做年度订阅',
-    copy: '按约定范围处理问题与迭代。',
   },
 ];
 
@@ -167,7 +143,7 @@ export const pricingPrinciples: readonly PricingPrinciple[] = [
 
 export const pricingCopy = {
   kicker: '计价原则',
-  title: '怎么计价，先说清。',
+  title: '怎么计价',
   lead: '不公开起步价、区间与套餐；报价随方案给。',
   supportKicker: '支持边界',
   supportTitle: '上线后支持，按约定范围处理。',
