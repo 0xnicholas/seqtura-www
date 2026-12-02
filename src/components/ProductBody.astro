@@ -58,7 +58,10 @@ const { product } = Astro.props;
             >
               <span class="line-no">{item.no}</span>
               <span class="line-name">{item.name}</span>
-              <span class="line-category">{item.category}</span>
+              <span class="line-meta">
+                <span class="line-category">{item.category}</span>
+                <span class="status-badge">{item.status}</span>
+              </span>
             </a>
           </li>
         ))}
@@ -166,6 +169,14 @@ const { product } = Astro.props;
     font-weight: 500;
     line-height: 1.4;
     color: var(--color-ink);
+  }
+
+  /* 类别与状态徽章同一行：类别在左，徽章在行尾。 */
+  .line-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
   }
 
   .line-category {

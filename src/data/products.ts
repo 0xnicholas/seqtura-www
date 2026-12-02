@@ -10,6 +10,8 @@ export interface ProductCopy {
   readonly no: string;
   readonly name: string;
   readonly category: string;
+  // 产品状态徽章：导航、页脚与产品线导航共用同一文案（GLOSSARY 的产品线定义是口径来源）。
+  readonly status: string;
   readonly href: string;
   readonly hero: {
     readonly kicker: string;
@@ -38,6 +40,7 @@ export const products: Record<ProductId, ProductCopy> = {
     no: '01',
     name: 'Oribos',
     category: 'Agent框架',
+    status: 'pre-1.0',
     href: '/products/oribos',
     hero: {
       kicker: '产品线01 · Agent框架',
@@ -75,6 +78,7 @@ export const products: Record<ProductId, ProductCopy> = {
     no: '02',
     name: 'Fdesforce',
     category: 'FDE工作台',
+    status: '内部工具',
     href: '/products/fdesforce',
     hero: {
       kicker: '产品线02 · FDE工作台',
@@ -112,6 +116,7 @@ export const products: Record<ProductId, ProductCopy> = {
     no: '03',
     name: 'Heirloom',
     category: '本体层',
+    status: 'TBD',
     href: '/products/heirloom',
     hero: {
       kicker: '产品线03 · 本体层',

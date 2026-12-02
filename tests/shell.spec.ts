@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { products } from '../src/data/products';
 
 test('header groups the delivery material under 更多资料 and keeps a persistent booking action', async ({
   page,
@@ -112,6 +113,25 @@ test('相关产品 discloses the three product pages and collapses the other gro
   await expect(nav.getByRole('button', { name: '相关产品' })).toHaveClass(/is-active/);
   await expect(nav.getByRole('link', { name: 'Oribos' })).toHaveCount(0);
   await expect(nav.locator('a[href="/products/oribos"]')).toHaveAttribute('aria-current', 'page');
+});
+
+test('导航下拉与页脚为产品链接标注状态徽章', async ({ page }) => {
+  await page.goto('/');
+
+  const nav = page.getByRole('banner').getByRole('navigation', { name: '主导航' });
+  await nav.getByRole('button', { name: '相关产品' }).click();
+
+  const footer = page.getByRole('contentinfo');
+
+  // 徽章文案与数据源 products.ts 的 status 字段一致。
+  for (const product of Object.values(products)) {
+    await expect(nav.getByRole('link', { name: product.name }).locator('.status-badge')).toHaveText(
+      product.status,
+    );
+    await expect(
+      footer.getByRole('link', { name: product.name }).locator('.status-badge'),
+    ).toHaveText(product.status);
+  }
 });
 
 test('body enables CJK autospace and punctuation trim', async ({ page }) => {

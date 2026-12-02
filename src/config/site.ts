@@ -4,6 +4,8 @@ import { productList } from '../data/products';
 export interface NavLink {
   readonly href: string;
   readonly label: string;
+  // 产品链接带状态徽章（pre-1.0 / 内部工具 / TBD），其他链接没有。
+  readonly badge?: string;
 }
 
 export interface NavSection {
@@ -23,9 +25,10 @@ const process: NavLink = { href: '/process', label: '合作流程' };
 const contact: NavLink = { href: '/contact', label: '联系我们' };
 
 // 三条产品线走自己的列，不重复进「站点」（ADR-0002）。
-const productLinks: readonly NavLink[] = productList.map(({ name, href }) => ({
+const productLinks: readonly NavLink[] = productList.map(({ name, href, status }) => ({
   href,
   label: name,
+  badge: status,
 }));
 
 // 交付服务页面，顺序即页脚「站点」列的展示顺序。

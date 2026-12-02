@@ -49,6 +49,7 @@ function isActive(href: string): boolean {
                 <li>
                   <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
                     {link.label}
+                    {link.badge && <span class="status-badge">{link.badge}</span>}
                   </a>
                 </li>
               ))}
@@ -121,6 +122,7 @@ function isActive(href: string): boolean {
                 <li>
                   <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
                     {link.label}
+                    {link.badge && <span class="status-badge">{link.badge}</span>}
                   </a>
                 </li>
               ))}
@@ -277,6 +279,7 @@ function isActive(href: string): boolean {
   .nav-section-menu a {
     display: flex;
     align-items: center;
+    gap: 8px;
     height: 40px;
     padding: 0 12px;
     border-radius: var(--radius-site-sm);
@@ -402,6 +405,7 @@ function isActive(href: string): boolean {
   .mobile-menu a {
     display: flex;
     align-items: center;
+    gap: 8px;
     height: 48px;
     padding: 0 12px;
     border-radius: var(--radius-site);

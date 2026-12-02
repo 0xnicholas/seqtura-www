@@ -52,3 +52,14 @@ test('产品页的能力栈位置与数据源一致', async ({ page }) => {
     );
   }
 });
+
+test('产品线导航标注三条产品线的状态徽章', async ({ page }) => {
+  await page.goto('/products/oribos');
+
+  const line = page.getByRole('navigation', { name: '产品线' });
+  for (const product of Object.values(products)) {
+    await expect(line.locator(`[data-product-link="${product.id}"] .status-badge`)).toHaveText(
+      product.status,
+    );
+  }
+});
