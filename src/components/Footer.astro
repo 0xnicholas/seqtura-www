@@ -31,7 +31,10 @@ const psbHref = `https://beian.mps.gov.cn/#/query/webSearch?code=${encodeURIComp
           <ul>
             {column.links.map((link) => (
               <li>
-                <a href={link.href}>{link.label}</a>
+                <a href={link.href}>
+                  {link.label}
+                  {link.badge && <span class="status-badge">{link.badge}</span>}
+                </a>
               </li>
             ))}
           </ul>
@@ -131,6 +134,9 @@ const psbHref = `https://beian.mps.gov.cn/#/query/webSearch?code=${encodeURIComp
   }
 
   .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 14px;
     line-height: 1.5;
     color: var(--color-muted);
