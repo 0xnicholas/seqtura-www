@@ -268,7 +268,7 @@ test('fit situations describe who the delivery model suits and link to the proce
   for (const heading of [
     '有明确、重复发生的业务流程',
     '愿意开放必要的系统与数据',
-    '有业务侧sponsor',
+    '有业务负责人能拍板',
   ]) {
     await expect(section.getByRole('heading', { name: heading })).toBeVisible();
   }

@@ -51,11 +51,11 @@ export const deliveryStages: readonly DeliveryStage[] = [
     ],
     artifacts: ['问题定义（Problem Statement），含ROI假设、可行性、风险、建议场景'],
     clientParticipation: [
-      '业务sponsor确认问题优先级与ROI假设',
+      '业务负责人确认问题优先级与ROI假设',
       '提供基线数据',
       'IT确认系统 / 数据可达性',
     ],
-    exitCriteria: ['问题定义经sponsor确认', 'ROI假设有基线', '主要风险有应对'],
+    exitCriteria: ['问题定义经业务负责人确认', 'ROI假设有基线', '主要风险有应对'],
   },
   {
     no: '03',
@@ -77,7 +77,7 @@ export const deliveryStages: readonly DeliveryStage[] = [
     clientParticipation: [
       '提供代表性样本与历史案例',
       '业务与IT共同评审职责边界、权限、成功指标',
-      '业务sponsor确认验收标准',
+      '业务负责人确认验收标准',
       '指定验收人',
     ],
     exitCriteria: ['规格、验收标准、评测集v0经客户签字', '权限边界经IT / 安全确认'],
@@ -142,7 +142,7 @@ export const deliveryStages: readonly DeliveryStage[] = [
       '验收变更控制',
     ],
     artifacts: ['评测报告（Evaluation Report）'],
-    clientParticipation: ['真实业务人员参与测试', '验收人按标准确认', '业务sponsor接受已知限制'],
+    clientParticipation: ['真实业务人员参与测试', '验收人按标准确认', '业务负责人接受已知限制'],
     exitCriteria: ['验收标准逐项通过或有明确豁免', '评测报告经客户确认', '上线风险可接受'],
   },
   {

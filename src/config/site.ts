@@ -31,13 +31,13 @@ const productLinks: readonly NavLink[] = productList.map(({ name, href }) => ({
 // 交付服务页面，顺序即页脚「站点」列的展示顺序。
 const pageLinks: readonly NavLink[] = [workMethod, architecture, process, contact];
 
-// 顶部导航按阅读时机分组：「产品和服务」答「你们卖什么」，排在最前；
-// 「相关资料」收纳先读一读、了解我们怎么做的页面；
-// 「合作流程」「联系我们」回答「准备开始谈」之后的问题，留在顶层。
+// 顶部导航按阅读时机分组：「合作流程」回答「怎么开始合作」，排在最前；
+// 「相关产品」答「你们卖什么」，紧随其后；
+// 「更多资料」收纳先读一读、了解我们怎么做的页面；「联系我们」收尾。
 export const navItems: readonly NavEntry[] = [
-  { label: '产品和服务', items: productLinks },
   process,
-  { label: '相关资料', items: [workMethod, architecture] },
+  { label: '相关产品', items: productLinks },
+  { label: '更多资料', items: [workMethod, architecture] },
   contact,
 ];
 
@@ -60,7 +60,7 @@ export const footerColumns: readonly FooterColumn[] = [
     links: [
       { href: '/methodology#stages', label: '8阶段交付' },
       { href: '/architecture#overview', label: '参考架构' },
-      { href: '/process#stages', label: '验证切片' },
+      { href: '/process#slice', label: '验证切片' },
       { href: '/process#support', label: '支持期' },
     ],
   },
@@ -74,10 +74,14 @@ export const footerColumns: readonly FooterColumn[] = [
   },
 ];
 
+// 站点标语只有一个来源：首页 H1 按行渲染，页脚取拼接后的整句。
+const taglineLines = ['企业AI Agent的', '工程化交付'] as const;
+
 export const site = {
   name: 'Seqtura AI',
   nameCn: '序构 AI',
-  tagline: '把AI Agent从演示做到上线。',
+  taglineLines,
+  tagline: taglineLines.join(''),
   defaultTitle: 'Seqtura AI（序构 AI）｜企业 AI Agent 的工程化交付',
   description: '把 AI Agent 从演示做到上线：8 阶段交付方法、可私有化的参考架构、可审计的工程边界。',
   contactPath: '/contact#channels',

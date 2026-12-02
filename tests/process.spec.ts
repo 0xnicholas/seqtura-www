@@ -44,15 +44,8 @@ test('process flow shows six nodes with typical durations, client roles and thre
     '交付与验收',
     '上线后支持',
   ];
-  const durations = ['1次', '1–2周', '3–5个工作日', '1–2周', '4–12周', '按合同'];
-  const roles = [
-    '业务发起人',
-    '业务专家 + IT + sponsor',
-    'sponsor',
-    '采购 + 对接人',
-    '业务专家 + IT + 验收人',
-    '运维 + 业务负责人',
-  ];
+  const durations = ['1次沟通', '1–2周', '3–5个工作日', '1–2周', '4–12周', '按合同'];
+  const roles = ['业务发起人', '业务专家', '业务负责人', '采购对接人', '业务专家', '运维对接人'];
 
   for (let index = 0; index < names.length; index += 1) {
     const node = nodes.nth(index);
@@ -63,30 +56,25 @@ test('process flow shows six nodes with typical durations, client roles and thre
 
   const branches = flow.locator('[data-flow-branch]');
   await expect(branches).toHaveCount(3);
-  await expect(branches.nth(0)).toContainText('评估后');
+  await expect(branches.nth(0)).toContainText('02 → 01');
   await expect(branches.nth(0)).toContainText('不做 / 先做别的');
-  await expect(branches.nth(0)).toContainText('折回起点或终止');
-  await expect(branches.nth(1)).toContainText('报价后');
+  await expect(branches.nth(1)).toContainText('03 → 终止');
   await expect(branches.nth(1)).toContainText('暂不推进');
-  await expect(branches.nth(1)).toContainText('终止');
-  await expect(branches.nth(2)).toContainText('支持期发现新场景');
-  await expect(branches.nth(2)).toContainText('回到“方案与报价”，按新项目走');
+  await expect(branches.nth(2)).toContainText('06 → 03');
+  await expect(branches.nth(2)).toContainText('支持期发现新场景，按新项目走');
 
-  await expect(flow.getByText('实线 = 正常推进')).toBeVisible();
-  await expect(flow.getByText('虚线 = 可选或终止')).toBeVisible();
   await expect(flow.getByText('典型路径，实际以合同为准。')).toBeVisible();
+  await expect(flow.locator('[data-flow-legend]')).toHaveCount(0);
 });
 
-test('process stage table carries cycle, participants, client input, outputs, boundary and copy', async ({
-  page,
-}) => {
+test('process stage table carries cycle, outputs and boundary', async ({ page }) => {
   await page.goto('/process');
 
   const section = page.locator('section#stages');
   const table = section.locator('[data-stage-table]');
   await expect(table).toBeVisible();
 
-  for (const header of ['阶段', '周期', '参与人', '客户投入', '产出', '边界']) {
+  for (const header of ['阶段', '周期', '产出', '边界']) {
     await expect(table.getByRole('columnheader', { name: header })).toBeVisible();
   }
 
@@ -98,43 +86,31 @@ test('process stage table carries cycle, participants, client input, outputs, bo
       id: 'intro',
       name: '初次沟通',
       cycle: '1次沟通',
-      client: '业务发起人，技术对接人可同来',
-      copy: '围绕一个具体业务场景，说明现状、瓶颈与预期结果。沟通结束给出判断：是否值得进入评估。',
     },
     {
       id: 'assessment',
       name: '需求与可行性评估',
       cycle: '1–2周',
-      client: '业务专家 + IT / 数据对接人 + 业务sponsor',
-      copy: '核定范围、前提与风险，给出结论：做、不做，或先做哪一步。',
     },
     {
       id: 'proposal',
       name: '方案与报价',
       cycle: '3–5个工作日',
-      client: '业务sponsor，采购 / 法务按需',
-      copy: '按已确认范围报价，验收标准随报价一并给出。范围变动重新报价；范围未定不出价。',
     },
     {
       id: 'contract',
       name: '合同与启动',
-      cycle: '1–2周，取决于采购流程',
-      client: '采购 / 法务 + 业务sponsor + 项目对接人',
-      copy: '合同生效后开工。启动会确定对接人、验收人与交付排期；采购周期不计入交付周期。',
+      cycle: '1–2周',
     },
     {
       id: 'delivery',
       name: '交付与验收',
-      cycle: '4–12周，视范围，以报价排期为基准',
-      client: '业务专家 + IT（环境与权限）+ 验收人',
-      copy: '按周交付，按合同的验收标准逐项判定。验收以记录与评测结果为依据，不以演示为准。',
+      cycle: '4–12周',
     },
     {
       id: 'support',
       name: '上线后支持',
-      cycle: '按合同约定，按次或按项目，不做年度订阅',
-      client: '运维对接人 + 业务负责人',
-      copy: '按约定范围处理问题与迭代，按次或按项目另行约定。新场景按新项目立项。',
+      cycle: '按合同',
     },
   ] as const;
 
@@ -143,18 +119,25 @@ test('process stage table carries cycle, participants, client input, outputs, bo
     await expect(row).toHaveCount(1);
     await expect(row.locator('[data-stage-name]')).toHaveText(expected.name);
     await expect(row.locator('[data-stage-duration]')).toHaveText(expected.cycle);
-    await expect(row.locator('[data-stage-client]')).toContainText(expected.client);
-    await expect(row.locator('[data-stage-copy]')).toHaveText(expected.copy);
-    await expect(row.locator('[data-stage-investment]')).not.toBeEmpty();
     await expect(row.locator('[data-stage-outputs]')).not.toBeEmpty();
     await expect(row.locator('[data-stage-boundary]')).not.toBeEmpty();
   }
+
+  await expect(table.locator('[data-stage-row="contract"] .stage-duration-note')).toHaveText(
+    '取决于采购流程',
+  );
+  await expect(table.locator('[data-stage-row="delivery"] .stage-duration-note')).toHaveText(
+    '视范围，以报价排期为基准',
+  );
+  await expect(table.locator('.stage-duration-note')).toHaveCount(2);
 
   await expect(section.locator('[data-process-stage-card]')).toHaveCount(6);
   await expect(section.getByRole('link', { name: '工作方法' })).toHaveAttribute(
     'href',
     '/methodology#stages',
   );
+  await expect(section.locator('#slice')).toContainText('验证切片');
+  await expect(section.locator('#slice')).toContainText('不单独售卖');
 });
 
 test('pricing principles state the commercial model and the support boundary', async ({ page }) => {
@@ -162,21 +145,18 @@ test('pricing principles state the commercial model and the support boundary', a
 
   const section = page.locator('section#pricing');
   await expect(section).toHaveCount(1);
-  await expect(section.getByRole('heading', { level: 2 })).toHaveText('项目制，按范围报价。');
+  await expect(section.getByRole('heading', { level: 2 })).toHaveText('怎么计价');
 
   const principles = section.locator('[data-pricing-principle]');
-  await expect(principles).toHaveCount(6);
+  await expect(principles).toHaveCount(3);
 
   for (const [title, phrases] of [
-    ['项目制', ['按场景与交付范围报价', '不做订阅制']],
+    ['项目制', ['按场景与交付范围报价', '不按人天追加', '范围未定不报总价与工期']],
     ['按里程碑付款', ['启动款 + 里程碑 + 验收尾款', '比例与节点写进合同']],
-    ['范围变更重新报价', ['不按人天追加', '范围未定不报固定总价、不报固定工期']],
     [
       '最小项目规模',
       ['一个能真正上线的Agent场景', '不接只做演示、只评估不上线、或纯人力外包的项目'],
     ],
-    ['上线后支持', ['按次或按项目另行约定，不做年度订阅']],
-    ['价格不公开', ['不公开起步价、区间与套餐', '报价随方案给']],
   ] as const) {
     const card = section.locator('[data-pricing-principle]', {
       has: page.getByRole('heading', { name: title }),
@@ -192,6 +172,7 @@ test('pricing principles state the commercial model and the support boundary', a
   await expect(support.getByRole('heading', { level: 3 })).toHaveText(
     '上线后支持，按约定范围处理。',
   );
+  await expect(support).toContainText('以下三项不在支持范围内，需要时另议。');
   await expect(support.locator('[data-support-boundary]')).toHaveCount(3);
   for (const boundary of [
     '不含新场景开发，按新项目走。',
@@ -236,7 +217,7 @@ test('process page stays within its scope and resolves all three anchors', async
     expect(text, `process page must not contain sentinel ${sentinel}`).not.toContain(sentinel);
   }
 
-  for (const id of ['stages', 'pricing', 'support']) {
+  for (const id of ['stages', 'pricing', 'support', 'slice']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
   await expect(main.getByRole('link', { name: '工作方法' })).toHaveAttribute(
